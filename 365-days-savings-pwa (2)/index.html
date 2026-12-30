@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155b43">
+<meta name="description" content="Track your 365-day money saving challenge and reach ৳66,795 in 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>365 Days Savings Challenge</title>
+<style>
+:root{--green:#155b43;--bg:#f5f3ed;--card:#fff;--text:#202923;--muted:#737d75;--line:#e2e7e1;--panel:#f0f4ef;--gold:#e5c47e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+body.dark{--bg:#101a15;--card:#17251d;--text:#eef5ef;--muted:#a7b5aa;--line:#304238;--panel:#203127}
+.wrap{max-width:900px;margin:auto;padding:20px 14px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.logo{background:var(--green);color:white;border-radius:13px;padding:10px 14px;font-weight:800;font-size:20px}.title{font-weight:800;font-size:18px}.sub,.muted{color:var(--muted);font-size:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}.hero{background:linear-gradient(125deg,#123d30,#21694b);color:#fff;border:0}.hero .muted{color:#d2e5d7}.big{font-size:clamp(30px,7vw,43px);font-weight:800;margin:8px 0}.bar{height:9px;border-radius:20px;background:#ffffff38;overflow:hidden}.bar>div{height:100%;background:var(--gold);width:0;transition:width .3s}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.stat strong{display:block;font-size:21px;margin-top:4px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}.field{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;margin:10px 0;outline:none}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.tile{aspect-ratio:1;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-weight:700;font-size:12px;cursor:pointer}.tile.done{background:var(--green);color:#fff;border-color:var(--green)}.tile:disabled{opacity:.35;cursor:not-allowed}.historyrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:17px;text-align:center}
+@media(min-width:600px){.wrap{padding:28px 20px}.grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.tile{font-size:13px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+<header class="top"><div class="brand"><div class="logo">৳</div><div><div class="title">365 Days Savings Challenge</div><div class="sub">Your savings journey · 2027</div></div></div><button class="btn" id="theme">☾</button></header>
+<section class="card hero">
+<div class="muted">YOUR TOTAL SAVINGS</div><div class="big" id="total">৳০</div>
+<div class="row muted"><span>Challenge progress</span><b id="pct">0%</b></div><div class="bar" style="margin-top:8px"><div id="progress"></div></div>
+<div class="row muted" style="margin-top:12px"><span id="completed">0 of 365 completed</span><span id="remaining">৳66,795 remaining</span></div>
+</section>
+<section class="stats">
+<div class="stat"><span class="muted">Completed</span><strong id="count">0</strong><span class="muted">Numbers</span></div>
+<div class="stat"><span class="muted">Remaining</span><strong id="left">365</strong><span class="muted">Numbers</span></div>
+<div class="stat"><span class="muted">Target</span><strong>৳66,795</strong><span class="muted">Full year</span></div>
+<div class="stat"><span class="muted">Challenge day</span><strong id="day">0/365</strong><span class="muted" id="daylabel">Starts Jan 1</span></div>
+</section>
+<section class="card">
+<div class="row"><div><b>Daily challenge</b><div class="muted" id="dailymsg" style="margin-top:4px">Your journey starts January 1, 2027.</div></div><span style="font-size:25px">📅</span></div>
+<div class="tabs"><button class="btn primary" id="today">Choose today's amount</button><button class="btn" id="export">↓ Export CSV</button></div>
+</section>
+<section class="card">
+<div class="row"><div><b>Choose your savings</b><div class="muted" style="margin-top:4px">Tap a number to mark it saved</div></div><span class="muted" id="gridcount">0 / 365</span></div>
+<input class="field" id="search" type="search" placeholder="⌕ Search a number (1–365)">
+<div class="tabs"><button class="btn tab active" data-filter="all">All numbers</button><button class="btn tab" data-filter="pending">Pending</button><button class="btn tab" data-filter="done">Saved ✓</button></div>
+<div class="row muted" style="margin:8px 0"><span id="range">All numbers · Random order</span><button class="btn" id="shuffle">↻ Shuffle</button></div>
+<div class="grid" id="numbers"></div><div class="hidden muted" id="empty" style="text-align:center;padding:25px">No matching numbers found.</div>
+<p class="muted" style="text-align:center;margin:13px 0 0">Selected numbers turn dark green ✓</p>
+</section>
+<section class="card"><b>Savings history</b><div class="muted" style="margin:5px 0 10px">Your latest saved amounts and dates</div><div id="history" class="muted">No savings recorded yet.</div></section>
+<div class="row" style="margin-top:14px"><span class="muted">Your progress is saved on this device.</span><button id="reset" class="btn" style="color:#b45c4e">Reset challenge</button></div>
+<section class="card hidden" id="notice" style="text-align:center"><div style="font-size:36px">🏆</div><h2>Challenge completed!</h2><p class="muted">You saved ৳66,795. Congratulations!</p></section>
+<p class="foot">365 days · One step at a time · ৳66,795 goal</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='savings365_2027_v1',TARGET=66795;
+const fmt=n=>'৳'+Number(n).toLocaleString('en-IN');
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const dayNo=()=>{let s=new Date(2027,0,1),d=new Date();d.setHours(0,0,0,0);return Math.max(0,Math.min(365,Math.floor((d-s)/86400000)+1))};
+let data={saved:{},order:[],dark:false},filter='all';
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Browser storage is unavailable. Please allow site data storage.')}}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.saved&&Array.isArray(d.order))data={saved:d.saved,order:d.order.filter(n=>Number.isInteger(n)&&n>=1&&n<=365),dark:!!d.dark}}catch(e){}if(data.order.length!==365||new Set(data.order).size!==365)data.order=shuffle(Array.from({length:365},(_,i)=>i+1))}
+function total(){return Object.keys(data.saved).reduce((s,n)=>s+Number(n),0)}
+function render(){
+let t=total(),c=Object.keys(data.saved).length,day=dayNo(),p=c/365*100;
+$('total').textContent=fmt(t);$('pct').textContent=p.toFixed(1)+'%';$('progress').style.width=p+'%';$('completed').textContent=c+' of 365 completed';$('remaining').textContent=fmt(TARGET-t)+' remaining';$('count').textContent=c;$('left').textContent=365-c;$('day').textContent=day+'/365';$('daylabel').textContent=day?'Days elapsed':'Starts Jan 1';$('gridcount').textContent=c+' / 365';
+$('dailymsg').textContent=day===0?'Your journey starts January 1, 2027.':c>=day?'Today’s saving is completed or you are caught up.':'You can save '+(day-c)+' number(s) to catch up.';
+$('today').disabled=day===0||c>=day;$('notice').classList.toggle('hidden',c!==365);
+let q=$('search').value.trim(),arr=data.order.filter(n=>(!q||String(n).includes(q))&&(filter==='all'||(filter==='done'?!!data.saved[n]:!data.saved[n])));
+$('range').textContent=filter==='all'?'All numbers · Random order':filter==='done'?'Saved numbers':'Pending numbers';$('numbers').replaceChildren();$('empty').classList.toggle('hidden',arr.length>0);
+arr.forEach(n=>{let b=document.createElement('button'),done=!!data.saved[n],locked=!done&&c>=day;b.className='tile'+(done?' done':'');b.disabled=locked;b.textContent=done?'✓ '+n:String(n);b.title=done?'Saved '+fmt(n)+' · '+data.saved[n]:'Save '+fmt(n);b.addEventListener('click',()=>toggle(n));$('numbers').append(b)});
+let h=Object.keys(data.saved).map(Number).sort((a,b)=>data.saved[b].localeCompare(data.saved[a])).slice(0,12);
+$('history').innerHTML=h.length?'':'No savings recorded yet.';h.forEach(n=>{let r=document.createElement('div');r.className='historyrow';let a=document.createElement('span'),b=document.createElement('b'),d=document.createElement('span');a.textContent='Number '+n;b.textContent=fmt(n);d.textContent=data.saved[n];d.className='muted';r.append(a,b,d);$('history').append(r)});
+document.body.classList.toggle('dark',data.dark);$('theme').textContent=data.dark?'☀':'☾';
+}
+function toggle(n){if(data.saved[n]){if(!confirm('Undo '+fmt(n)+' saved on '+data.saved[n]+'?'))return;delete data.saved[n]}else{let c=Object.keys(data.saved).length;if(c>=dayNo()){alert(dayNo()===0?'Challenge starts January 1, 2027.':'You have already saved your available daily amount. You can catch up later.');return}data.saved[n]=today()}save();render()}
+$('search').addEventListener('input',render);document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('shuffle').onclick=()=>{data.order=shuffle(data.order);save();render()};$('today').onclick=()=>{let n=data.order.find(n=>!data.saved[n]);if(n)toggle(n)};
+$('theme').onclick=()=>{data.dark=!data.dark;save();render()};
+$('reset').onclick=()=>{if(confirm('Are you sure? This permanently clears all saved numbers and dates on this device.')){data.saved={};save();render()}};
+$('export').onclick=()=>{let rows=[['Number','Amount BDT','Date saved'],...Object.keys(data.saved).map(n=>[n,n,data.saved[n]])],csv='\ufeff'+rows.map(r=>r.join(',')).join('\n'),a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='365-days-savings-2027.csv';a.click();URL.revokeObjectURL(u)};
+load();render();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('Service worker registration failed:', err)));
+}
+</script>
+</body>
+</html>
